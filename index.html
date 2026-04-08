@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KS Dental Clinica — Dental Health Clinic</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== CUSTOM CURSOR ========== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ========== SCROLL PROGRESS ========== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ========== PRELOADER ========== -->
+  <div id="preloader">
+    <div class="loader-wrapper">
+      <div class="loader-tooth">
+        <img src="ksdentalclinica_Logo.svg" alt="KS Dental Clinica" width="60" height="60" />
+      </div>
+      <div class="loader-ring"></div>
+      <span class="loader-text">KS Dental Clinica</span>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <header id="navbar">
+    <div class="nav-inner container">
+      <a href="#" class="logo">
+        <img class="logo-icon" src="ksdentalclinica_Logo.svg" alt="KS Dental Clinica" width="32" height="32" />
+        <span>KS Dental Clinica</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#appointment">Contact Us</a>
+      </nav>
+      <a href="#appointment" class="btn-nav">
+        <span class="btn-nav-text">Get In Touch</span>
+        <svg class="btn-nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+      </a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay (outside header for proper z-index) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-menu-links">
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#appointment">Contact Us</a>
+      <a href="#appointment" class="btn btn-primary">Get in Touch
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero">
+    <div class="hero-bg-shapes">
+      <div class="hero-blob blob-1"></div>
+      <div class="hero-blob blob-2"></div>
+      <div class="hero-blob blob-3"></div>
+    </div>
+
+    <div class="container hero-center">
+      <h1 class="hero-title">
+        <span class="title-word">KS</span>
+        <span class="title-word">Dental</span>
+        <span class="title-tooth">
+          <img src="ksdentalclinica_Logo.svg" alt="KS Dental Clinica" width="50" height="50" />
+        </span>
+        <span class="title-word">Clinica</span>
+      </h1>
+
+      <!-- Bento Cards -->
+      <div class="hero-bento">
+        <!-- Left Card: Connect -->
+        <div class="bento-card bento-connect">
+          <h3 class="bento-heading">Connect with Us</h3>
+          <p class="bento-sub">Get in touch with us anytime for inquiries, support, or collaboration</p>
+          <div class="bento-info-row">
+            <div class="bento-info-item">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div>
+                <strong>Opening Hours</strong>
+                <p>Tue–Fri 1 PM – 8 PM</p>
+                <p>Mon, Sat–Sun 5 PM – 8 PM</p>
+              </div>
+            </div>
+            <div class="bento-info-item">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <strong>Need Dental Help?</strong>
+                <p>Call: 0927 628 6568</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Consultation -->
+        <div class="bento-card bento-consult">
+          <div class="bento-consult-img">
+            <img src="ksdentalhero.jpg" alt="KS Dental Clinica" />
+          </div>
+          <p class="bento-consult-text">Schedule your free consultation today and let our expert dentists create a personalized treatment plan for your perfect smile.</p>
+          <a href="#appointment" class="btn-bento">
+            <span>Book Appointment</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ========== MARQUEE ========== -->
+  <section id="marquee">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>Pearls</span>
+        <span class="marquee-star">&#10022;</span>
+        <span>Gleam Bright</span>
+        <span class="marquee-star">&#10022;</span>
+        <span>Fresh</span>
+        <span class="marquee-star">&#10022;</span>
+        <span>Confident Smile</span>
+        <span class="marquee-star">&#10022;</span>
+        <span>Pearls</span>
+        <span class="marquee-star">&#10022;</span>
+        <span>Gleam Bright</span>
+        <span class="marquee-star">&#10022;</span>
+        <span>Fresh</span>
+        <span class="marquee-star">&#10022;</span>
+        <span>Confident Smile</span>
+        <span class="marquee-star">&#10022;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-left">
+        <span class="section-tag"><span class="tag-dot"></span> Discover Our Journey</span>
+        <h2 class="section-title">Your Trusted Partner<br/>in Dental Health</h2>
+        <p class="about-text">Oral health plays a vital role in overall well-being. Regular dental check-ups and proper hygiene practices can help prevent common issues such as cavities, gum disease, and tooth decay.</p>
+        <a href="#services" class="btn btn-primary">More About Us
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="about-right">
+        <div class="about-images">
+          <div class="about-img-main">
+            <img src="ksdentalabout2.jpg" alt="KS Dental Clinica" />
+          </div>
+          <div class="about-img-secondary">
+            <img src="ksdentalabout3.jpg" alt="KS Dental Clinica" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 2C9.5 2 7.5 3.5 6.5 5.5C5.5 3.5 3.5 2 1 2C1 7 4 10 6.5 12C4 14 1 17 1 22C3.5 22 5.5 20.5 6.5 18.5C7.5 20.5 9.5 22 12 22C12 17 9 14 6.5 12C9 10 12 7 12 2Z"/></svg>
+          </div>
+          <div class="stat-number" data-count="120">0+</div>
+          <div class="stat-label">Tooth Restorations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M7 21h10M12 3v4m0 0a4 4 0 014 4c0 2.5-2 4-4 6-2-2-4-3.5-4-6a4 4 0 014-4z"/></svg>
+          </div>
+          <div class="stat-number" data-count="350">0+</div>
+          <div class="stat-label">Teeth Cleanings</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 7c0-1.1.9-2 2-2h12a2 2 0 012 2v0a2 2 0 01-2 2H6a2 2 0 01-2-2zm2 4h12M8 15h8M9 19h6"/></svg>
+          </div>
+          <div class="stat-number" data-count="85">0+</div>
+          <div class="stat-label">Braces Fitted</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="stat-number" data-count="200">0+</div>
+          <div class="stat-label">Teeth Whitening</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services">
+    <div class="hero-grain"></div>
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <span class="section-tag light"><span class="tag-dot"></span> Our Services</span>
+          <h2 class="section-title light">What We<br/> Offer</h2>
+        </div>
+        <p class="services-desc">We provide comprehensive dental care using the latest technology and techniques. From routine cleanings to advanced restorations, our team ensures your smile stays healthy and beautiful.</p>
+      </div>
+
+      <a href="#appointment" class="btn btn-accent services-cta">Book Appointment
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-num">01</span>
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=300&h=200&fit=crop" alt="Tooth Restoration" />
+          </div>
+          <div class="service-info">
+            <h3>Tooth Restoration</h3>
+            <a href="#appointment" class="service-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-num">02</span>
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=300&h=200&fit=crop" alt="Teeth Cleaning" />
+          </div>
+          <div class="service-info">
+            <h3>Teeth Cleaning</h3>
+            <a href="#appointment" class="service-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-num">03</span>
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=300&h=200&fit=crop" alt="Braces & Orthodontics" />
+          </div>
+          <div class="service-info">
+            <h3>Braces &amp; Orthodontics</h3>
+            <a href="#appointment" class="service-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-num">04</span>
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=300&h=200&fit=crop" alt="Teeth Whitening" />
+          </div>
+          <div class="service-info">
+            <h3>Teeth Whitening</h3>
+            <a href="#appointment" class="service-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-num">05</span>
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=300&h=200&fit=crop" alt="Root Canal Treatment" />
+          </div>
+          <div class="service-info">
+            <h3>Root Canal Treatment</h3>
+            <a href="#appointment" class="service-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-num">06</span>
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=300&h=200&fit=crop" alt="Dental Implants" />
+          </div>
+          <div class="service-info">
+            <h3>Dental Implants</h3>
+            <a href="#appointment" class="service-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== APPOINTMENT ========== -->
+  <section id="appointment">
+    <div class="container appt-grid">
+      <div class="appt-visual">
+        <div class="appt-img-wrap">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=500&h=600&fit=crop" alt="Doctor with patient" />
+          <div class="play-btn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="appt-form-wrap">
+        <span class="section-tag"><span class="tag-dot"></span> Schedule A Visit</span>
+        <h2 class="section-title">Get Appointment</h2>
+        <form class="appt-form" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name*</label>
+              <input type="text" placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label>Email*</label>
+              <input type="email" placeholder="john@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Phone*</label>
+              <input type="tel" placeholder="+1 234 567 890" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date & Time</label>
+              <div class="custom-datepicker" id="customDatepicker">
+                <div class="datepicker-trigger" id="datepickerTrigger">
+                  <span class="datepicker-value" id="datepickerValue">mm/dd/yyyy</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                </div>
+                <div class="datepicker-dropdown" id="datepickerDropdown">
+                  <div class="datepicker-header">
+                    <button class="datepicker-nav" id="datepickerPrev" type="button">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <span class="datepicker-month" id="datepickerMonth"></span>
+                    <button class="datepicker-nav" id="datepickerNext" type="button">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                  </div>
+                  <div class="datepicker-weekdays">
+                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                  </div>
+                  <div class="datepicker-days" id="datepickerDays"></div>
+                  <div class="datepicker-footer">
+                    <button class="datepicker-clear" id="datepickerClear" type="button">Clear</button>
+                    <button class="datepicker-today" id="datepickerToday" type="button">Today</button>
+                  </div>
+                </div>
+                <input type="hidden" name="date" id="datepickerInput" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Services</label>
+              <div class="custom-select" id="customSelect">
+                <div class="custom-select-trigger" id="selectTrigger">
+                  <span class="custom-select-value" id="selectValue">Tooth Restoration</span>
+                  <svg class="custom-select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="custom-select-options" id="selectOptions">
+                  <div class="custom-select-option selected" data-value="Tooth Restoration">Tooth Restoration</div>
+                  <div class="custom-select-option" data-value="Teeth Cleaning">Teeth Cleaning</div>
+                  <div class="custom-select-option" data-value="Braces & Orthodontics">Braces &amp; Orthodontics</div>
+                  <div class="custom-select-option" data-value="Teeth Whitening">Teeth Whitening</div>
+                  <div class="custom-select-option" data-value="Root Canal Treatment">Root Canal Treatment</div>
+                  <div class="custom-select-option" data-value="Dental Implants">Dental Implants</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Message</label>
+            <textarea placeholder="Type your message..." rows="4"></textarea>
+          </div>
+          <div class="form-footer">
+            <label class="checkbox-wrap">
+              <input type="checkbox" />
+              <span>I have read &amp; accepted Terms &amp; Conditions.</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Submit Your Request
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DOCTORS ========== -->
+  <section id="doctors">
+    <div class="container">
+      <div class="doctors-header">
+        <span class="section-tag"><span class="tag-dot"></span> Our Expert Team</span>
+        <h2 class="section-title">Meet Our<br/>Professional Dentists</h2>
+      </div>
+      <div class="doctors-grid">
+        <div class="doctor-card">
+          <div class="doctor-img">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&h=380&fit=crop" alt="Dr. Sarah Wilson" />
+            <div class="doctor-overlay">
+              <a href="#" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Dr. Sarah Wilson</h3>
+          <p>Orthodontist</p>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img">
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&h=380&fit=crop" alt="Dr. James Chen" />
+            <div class="doctor-overlay">
+              <a href="#" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Dr. James Chen</h3>
+          <p>Cosmetic Dentist</p>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&h=380&fit=crop" alt="Dr. Emily Davis" />
+            <div class="doctor-overlay">
+              <a href="#" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Dr. Emily Davis</h3>
+          <p>Pediatric Dentist</p>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img">
+            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=300&h=380&fit=crop" alt="Dr. Michael Torres" />
+            <div class="doctor-overlay">
+              <a href="#" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Dr. Michael Torres</h3>
+          <p>Endodontist</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section id="testimonials">
+    <div class="hero-grain"></div>
+    <div class="container">
+      <div class="testimonials-header">
+        <span class="section-tag light"><span class="tag-dot"></span> Our Happy Patients</span>
+        <h2 class="section-title light">Patient Experience<br/>Stories</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" opacity="0.15"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4.017v10H0z"/></svg>
+          </div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Sobrang ganda ng clinic nila at super bait ng staff! Hindi ko na-feel yung kaba ko kasi ang comfortable ng experience. Babalik-balik talaga ako dito!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/48?img=5" alt="" />
+            <div>
+              <strong>Maria Santos</strong>
+              <span>Regular Patient</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card featured">
+          <div class="quote-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" opacity="0.15"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4.017v10H0z"/></svg>
+          </div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Dati sobrang takot ako sa dentist, pero nung napunta ako sa KS Dental Clinica, nagbago lahat. Ang gentle ng approach nila at super modern ng equipment. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/48?img=8" alt="" />
+            <div>
+              <strong>Juan Dela Cruz</strong>
+              <span>Since 2025</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" opacity="0.15"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4.017v10H0z"/></svg>
+          </div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Ang saya ng mga anak ko pumunta dito! Ang friendly ng mga dentist at hindi sila natatakot. Perfect for families talaga. Napaka-worth it ng every visit namin dito!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/48?img=12" alt="" />
+            <div>
+              <strong>Ana Reyes</strong>
+              <span>Family Patient</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BANNER ========== -->
+  <section id="cta-banner">
+    <div class="container cta-inner">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Transform<br/>Your Smile?</h2>
+        <p class="cta-desc">Book your free consultation today and take the first step towards your perfect smile.</p>
+      </div>
+      <a href="#appointment" class="btn btn-white btn-glow">
+        <span>Book Free Consultation</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <img class="logo-icon" src="ksdentalclinica_Logo.svg" alt="KS Dental Clinica" width="32" height="32" />
+          <span>KS Dental Clinica</span>
+        </a>
+        <p>Your friendly neighborhood dental clinic committed to keeping your smile healthy, confident, and bright.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/ksdentalclinica" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#appointment">Appointments</a>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <a href="#appointment">Tooth Restoration</a>
+        <a href="#appointment">Teeth Cleaning</a>
+        <a href="#appointment">Braces &amp; Orthodontics</a>
+        <a href="#appointment">Teeth Whitening</a>
+        <a href="#appointment">Root Canal Treatment</a>
+        <a href="#appointment">Dental Implants</a>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <p>Unit 4, 2nd Floor, JCB Building,<br/>KM 50 National Highway, Brgy. Bucal,<br/>Calamba, Philippines 4027</p>
+        <p>0927 628 6568</p>
+        <p>hello@ksdentalclinica.com</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 KS Dental Clinica. All rights reserved.</p>
+      <p>Designed with care for healthy smiles.</p>
+    </div>
+  </footer>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg class="btt-progress" viewBox="0 0 48 48">
+      <circle class="btt-track" cx="24" cy="24" r="20" />
+      <circle class="btt-fill" cx="24" cy="24" r="20" id="bttFill" />
+    </svg>
+    <svg class="btt-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
